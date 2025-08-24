@@ -1,0 +1,24 @@
+{
+  "build": {
+    "builder": "Docker"
+  },
+  "deploy": {
+    "numReplicas": 1,
+    "restartPolicyType": "ON_FAILURE",
+    "healthcheckPath": "/health",
+    "port": 8000
+  },
+  "variables": {
+    "PAPER": "true",
+    "CORS_ORIGINS": "*",
+    "KOTAK_CONSUMER_KEY": {
+      "$regex": ".*"
+    },
+    "KOTAK_ACCESS_TOKEN": {
+      "$regex": ".*"
+    },
+    "KOTAK_USER_ID": {
+      "$regex": ".*"
+    }
+  }
+}

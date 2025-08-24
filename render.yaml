@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: kotakneo-opening-range-api
+    env: docker
+    plan: free
+    autoDeploy: true
+    region: oregon
+    envVars:
+      - key: KOTAK_CONSUMER_KEY
+        sync: false
+      - key: KOTAK_ACCESS_TOKEN
+        sync: false
+      - key: KOTAK_USER_ID
+        sync: false
+      - key: PAPER
+        value: "true"
+      - key: CORS_ORIGINS
+        value: "*"

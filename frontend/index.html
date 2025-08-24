@@ -1,0 +1,67 @@
+
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Opening-Price Trail Algo</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 24px; }
+      .card { max-width: 640px; padding: 16px; border: 1px solid #ddd; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+      label { display:block; margin-top: 12px; }
+      button { margin-top: 16px; padding: 10px 16px; border-radius: 8px; border: 1px solid #ccc; cursor: pointer; }
+      #log { white-space: pre-wrap; background: #fafafa; padding: 12px; border-radius: 8px; min-height: 120px; }
+      .row { display:flex; gap:12px; }
+      select, input { padding: 8px; border-radius: 8px; border:1px solid #ccc; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>Opening-Price Breakout Options Algo</h2>
+      <div class="row">
+        <label>Index
+          <select id="index">
+            <option value="NIFTY">NIFTY</option>
+            <option value="SENSEX">SENSEX</option>
+          </select>
+        </label>
+        <label>Stance
+          <select id="stance">
+            <option value="ATM">ATM</option>
+            <option value="ITM3">ITM (3 strikes)</option>
+            <option value="ITM4">ITM (4 strikes)</option>
+          </select>
+        </label>
+        <label>Lots
+          <input type="number" id="lots" value="1" min="1" />
+        </label>
+      </div>
+      <button onclick="start()">Start</button>
+      <button onclick="stop()">Stop</button>
+      <p><b>Manual Tick (demo / paper):</b> <input id="price" type="number" step="0.05" placeholder="spot price"> <button onclick="sendTick()">Send</button></p>
+      <div id="log"></div>
+    </div>
+    <script>
+      const BASE = (localStorage.base || 'http://localhost:8000').replace(/\/$/, '');
+      function log(msg){ const el = document.getElementById('log'); el.textContent = (new Date()).toLocaleTimeString() + ' — ' + msg + '\n' + el.textContent; }
+      async function start(){
+        const body = {
+          index: document.getElementById('index').value,
+          stance: document.getElementById('stance').value,
+          lots: parseInt(document.getElementById('lots').value, 10)
+        };
+        const r = await fetch(BASE + '/start', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body)});
+        const j = await r.json(); log('Start: ' + JSON.stringify(j));
+      }
+      async function stop(){
+        const r = await fetch(BASE + '/stop', {method:'POST'});
+        const j = await r.json(); log('Stop: ' + JSON.stringify(j));
+      }
+      async function sendTick(){
+        const price = parseFloat(document.getElementById('price').value);
+        const r = await fetch(BASE + '/tick', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({price})});
+        const j = await r.json(); log('Tick: ' + JSON.stringify(j));
+      }
+    </script>
+  </body>
+</html>

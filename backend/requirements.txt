@@ -1,0 +1,7 @@
+fastapi==0.112.0
+uvicorn[standard]==0.30.5
+pydantic==2.8.2
+python-dotenv==1.0.1
+websockets==12.0
+# Kotak Neo SDK v2 installed from git (requires git installed)
+git+https://github.com/Kotak-Neo/Kotak-neo-api-v2.git#egg=neo_api_client
